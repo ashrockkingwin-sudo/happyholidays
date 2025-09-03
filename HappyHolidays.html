@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Holidays Aparna 🇬🇧 — Flight E‑Card</title>
+  <style>
+    :root{
+      --bg-sky-1:#b3e5ff; --bg-sky-2:#f0fbff; --ink:#0f172a; --muted:#475569;
+      --accent:#C8102E; --banner:#012169; --card:#fffaf5; --shadow:0 20px 60px rgba(2,6,23,.18); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Apple Color Emoji,Segoe UI Emoji;color:var(--ink)}
+    body{background:linear-gradient(180deg,var(--bg-sky-1),var(--bg-sky-2));overflow:hidden}
+    .scene{position:absolute;inset:0;display:grid;place-items:center}
+    .hidden{display:none}
+
+    /* OPENING */
+    .sky{position:relative;width:100%;height:100%}
+    .clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+    .cloud{position:absolute;background:rgba(255,255,255,.9);border-radius:100px;filter:blur(2px)}
+    .c1{width:200px;height:70px;top:20%;left:-20%;animation:cloudFloat 60s linear infinite}
+    .c2{width:260px;height:80px;top:40%;left:-30%;animation:cloudFloat 80s linear infinite}
+    .c3{width:220px;height:60px;top:65%;left:-25%;animation:cloudFloat 70s linear infinite}
+    @keyframes cloudFloat{to{transform:translateX(170vw)}}
+
+    .ukSkyline{position:absolute;bottom:0;left:0;width:100%;height:auto;opacity:.25;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(1,33,105,.18));z-index:1}
+
+    .planeWrap{position:absolute;top:35vh;left:-35vw;display:flex;align-items:center;gap:20px;z-index:3}
+    @keyframes flyAcross{0%{transform:translateX(0)}70%{transform:translateX(125vw) translateY(-4vh)}100%{transform:translateX(140vw) translateY(-6vh)}}
+    .planeWrap.play{animation:flyAcross 7s ease-in forwards}
+    .plane{width:min(26vw,320px);filter:drop-shadow(0 8px 12px rgba(15,23,42,.22))}
+    .rope{width:90px;height:2px;background:#555;position:relative}
+    .rope:before,.rope:after{content:"";position:absolute;width:10px;height:10px;background:#555;border-radius:50%;top:50%;transform:translateY(-50%)}
+    .rope:before{left:-3px}.rope:after{right:-3px}
+    .banner{background:var(--banner);color:white;padding:18px 28px;border-radius:10px;box-shadow:var(--shadow);font-size:clamp(18px,4vw,36px);font-weight:800;text-transform:uppercase;animation:wave 2.8s ease-in-out infinite}
+    @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+
+    .tap{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:white;color:var(--muted);padding:10px 14px;border-radius:999px;box-shadow:var(--shadow);font-size:14px;display:flex;align-items:center;gap:8px;z-index:4}
+
+    /* NEW: Bunting + London Eye for stronger UK vibes */
+    .bunting{position:absolute;top:0;left:0;width:100%;height:120px;z-index:2;pointer-events:none}
+    .bunting .flag{position:absolute;top:0;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:28px solid var(--banner);transform-origin:top center}
+    .bunting .flag:nth-child(3n){border-top-color:#C8102E}
+    .bunting .flag:nth-child(3n+1){border-top-color:#fff}
+    .bunting .flag{animation:sway 3.5s ease-in-out infinite}
+    @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+    /* place 18 flags */
+    .bunting .flag{--i:0;left:calc(var(--i)*5.5% + 4%)}
+    .bunting .f1{--i:0}.bunting .f2{--i:1}.bunting .f3{--i:2}.bunting .f4{--i:3}.bunting .f5{--i:4}.bunting .f6{--i:5}.bunting .f7{--i:6}.bunting .f8{--i:7}.bunting .f9{--i:8}.bunting .f10{--i:9}.bunting .f11{--i:10}.bunting .f12{--i:11}.bunting .f13{--i:12}.bunting .f14{--i:13}.bunting .f15{--i:14}.bunting .f16{--i:15}.bunting .f17{--i:16}.bunting .f18{--i:17}
+
+    .londoneye{position:absolute;right:6%;bottom:12%;width:min(26vw,280px);opacity:.25;z-index:1}
+
+    /* CARD */
+    .cardStage{perspective:1600px;width:min(980px,92vw);height:min(620px,70vh);position:relative;z-index:2}
+    .card{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+    .page{position:absolute;inset:0;background:var(--card);border-radius:var(--radius);backface-visibility:hidden;overflow:auto;padding:30px}
+    .page.left{transform-origin:left;z-index:2}
+    .page.right{transform:rotateY(180deg);z-index:1}
+    .card.open .page.left{animation:flipOpen 1s forwards}
+    .card.open .page.right{transform:rotateY(0);z-index:3}
+    @keyframes flipOpen{to{transform:rotateY(-165deg)}}
+
+    .cover{display:grid;place-items:center;text-align:center;gap:10px}
+    .btn{padding:10px 16px;border:none;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer;margin:4px;box-shadow:var(--shadow)}
+
+    /* Inside decor */
+    .holly{position:absolute;width:54px;animation:wobble 4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15));z-index:3}
+    .holly.tr{top:12px;right:12px;transform:scaleX(-1)}
+    .holly.tl{top:12px;left:12px}
+    @keyframes wobble{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(2deg)}}
+    .garland{position:absolute;left:0;right:0;top:0;height:60px;background:repeating-linear-gradient(90deg,#C8102E 0 10px,#fff 10px 20px,#012169 20px 30px);opacity:.9;animation:twinkle 2.5s ease-in-out infinite}
+    @keyframes twinkle{50%{opacity:.6}}
+    #innerSnow{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .content{position:relative;z-index:2;height:100%;overflow:auto;padding-inline:8px}
+
+    /* NEW: Title font + underline accent */
+    .title-uk{font-family: Georgia, "Times New Roman", serif;font-weight:700;letter-spacing:.3px;font-size:clamp(28px,4vw,40px);margin:8px 0 4px}
+    .title-uk::after{content:"";display:block;width:120px;height:6px;margin-top:6px;background:linear-gradient(90deg,#C8102E 0 33%,#fff 33% 66%,#012169 66%)}
+    .subtitle{color:var(--muted);margin:0 0 8px}
+    .sidebar-ribbon{position:absolute;top:0;right:0;width:14px;height:100%;background:linear-gradient(#C8102E,#012169);opacity:.4}
+
+    /* Finale */
+    .finaleWrap{position:relative;width:100%;height:100%;display:grid;place-items:center;text-align:center}
+    .takeoff{position:absolute;bottom:12vh;left:-25vw;z-index:1}
+    @keyframes takeoff{0%{transform:translateX(0) translateY(0) rotate(0)}60%{transform:translateX(120vw) translateY(-28vh) rotate(-10deg)}100%{transform:translateX(160vw) translateY(-60vh) rotate(-18deg)}}
+    .takeoff.play{animation:takeoff 5.5s ease-in forwards}
+
+    /* Extra UK touches */
+    .stamp{position:absolute;bottom:20px;right:20px;width:60px;opacity:.95;z-index:3}
+    .bigben{position:absolute;bottom:10px;left:10px;width:60px;opacity:.9;z-index:3}
+
+    /* NEW: Bye elements */
+    .byeRow{position:absolute;top:12vh;left:50%;transform:translateX(-50%);display:flex;gap:10px;opacity:.9}
+    .byeFlag{font-size:22px;animation:float 3s ease-in-out infinite}
+    .byeFlag:nth-child(2){animation-delay:.3s}.byeFlag:nth-child(3){animation-delay:.6s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    @media (prefers-reduced-motion: reduce){.planeWrap.play,.c1,.c2,.c3,.banner,.takeoff.play,.bunting .flag{animation:none}}
+  </style>
+</head>
+<body>
+  <!-- Scene 1 -->
+  <section id="scene-start" class="scene" aria-label="Airplane entrance">
+    <div class="sky">
+      <div class="bunting" aria-hidden="true">
+        <div class="flag f1"></div><div class="flag f2"></div><div class="flag f3"></div><div class="flag f4"></div><div class="flag f5"></div><div class="flag f6"></div><div class="flag f7"></div><div class="flag f8"></div><div class="flag f9"></div><div class="flag f10"></div><div class="flag f11"></div><div class="flag f12"></div><div class="flag f13"></div><div class="flag f14"></div><div class="flag f15"></div><div class="flag f16"></div><div class="flag f17"></div><div class="flag f18"></div>
+      </div>
+      <div class="clouds"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
+      <svg class="ukSkyline" viewBox="0 0 1200 180" aria-hidden="true"><path d="M0 160h80v-20h40v20h60v-30h40v30h60v-50h40v50h60v-40h50v40h70v-70h40v70h80v-60h30v60h70v-90h30v90h80v-110h20v110h90v-70h20v70h60v20H0z" fill="#012169"/><path d="M180 160h50v-35h20v35h40v-60h20v60h60v-45h20v45h50v20H180z" fill="#C8102E" opacity=".7"/></svg>
+      <!-- London Eye silhouette -->
+      <svg class="londoneye" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#012169" stroke-width="3"/>
+        <line x1="100" y1="30" x2="100" y2="170" stroke="#012169" stroke-width="3"/>
+        <line x1="30" y1="100" x2="170" y2="100" stroke="#012169" stroke-width="3"/>
+        <!-- capsules -->
+        <g fill="#C8102E">
+          <circle cx="100" cy="30" r="4"/><circle cx="140" cy="40" r="4"/><circle cx="165" cy="70" r="4"/>
+          <circle cx="170" cy="100" r="4"/><circle cx="165" cy="130" r="4"/><circle cx="140" cy="160" r="4"/>
+          <circle cx="100" cy="170" r="4"/><circle cx="60" cy="160" r="4"/><circle cx="35" cy="130" r="4"/>
+          <circle cx="30" cy="100" r="4"/><circle cx="35" cy="70" r="4"/><circle cx="60" cy="40" r="4"/>
+        </g>
+      </svg>
+      <div id="planeWrap" class="planeWrap play">
+        <svg class="plane" viewBox="0 0 512 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 132c25-12 67-21 120-26l74-51c13-9 25-13 37-13h30c12 0 20 7 22 18l4 22 148 15c27 3 47 16 47 32s-20 29-47 32l-148 15-4 22c-2 11-10 18-22 18h-30c-12 0-24-4-37-13l-74-51C67 145 25 136 0 124v8z" fill="#0f172a"/><circle cx="410" cy="128" r="12" fill="#93c5fd"/><rect x="90" y="110" width="40" height="36" rx="6" fill="#38bdf8"/><circle cx="160" cy="192" r="14" fill="#1e293b"/><circle cx="346" cy="192" r="14" fill="#1e293b"/></svg>
+        <div class="rope" aria-hidden="true"></div>
+        <div class="banner">Happy Holidays Aparna 🇬🇧</div>
+      </div>
+      <div class="tap" id="skipIntro" role="button" tabindex="0">Tap to open your card</div>
+    </div>
+  </section>
+
+  <!-- Scene 2: Card -->
+  <section id="scene-card" class="scene hidden" aria-label="Greeting card">
+    <div class="cardStage">
+      <canvas id="innerSnow" aria-hidden="true"></canvas>
+      <div id="card" class="card">
+        <div class="page left cover">
+          <div class="garland" aria-hidden="true"></div>
+          <h1 class="title-uk">Happy Holidays Aparna ✨</h1>
+          <p class="subtitle">Tap to open the note</p>
+          <!-- Inline Union Jack stamp -->
+          <svg class="stamp" viewBox="0 0 64 48" aria-hidden="true" role="img">
+            <rect width="64" height="48" rx="6" fill="#012169"/>
+            <path d="M0 0 L64 48 M64 0 L0 48" stroke="#fff" stroke-width="8"/>
+            <path d="M0 0 L64 48 M64 0 L0 48" stroke="#C8102E" stroke-width="4"/>
+            <rect x="26" y="0" width="12" height="48" fill="#fff"/>
+            <rect x="28" y="0" width="8" height="48" fill="#C8102E"/>
+            <rect x="0" y="20" width="64" height="8" fill="#fff"/>
+            <rect x="0" y="22" width="64" height="4" fill="#C8102E"/>
+          </svg>
+          <button class="btn" id="openBtn">Open Card</button>
+        </div>
+        <div class="page right">
+          <div class="sidebar-ribbon" aria-hidden="true"></div>
+          <!-- Festive corners & Big Ben -->
+          <svg class="holly tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 42c8-2 14-6 18-10 6-6 10-14 22-14-4 8-8 12-14 18-4 4-8 10-10 18-2-6-8-10-16-12z" fill="#1B5E20"/><circle cx="38" cy="28" r="4" fill="#C8102E"/><circle cx="44" cy="32" r="4" fill="#C8102E"/><circle cx="34" cy="34" r="4" fill="#C8102E"/></svg>
+          <svg class="holly tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M58 42c-8-2-14-6-18-10-6-6-10-14-22-14 4 8 8 12 14 18 4 4 8 10 10 18 2-6 8-10 16-12z" fill="#1B5E20"/><circle cx="26" cy="28" r="4" fill="#C8102E"/><circle cx="20" cy="32" r="4" fill="#C8102E"/><circle cx="30" cy="34" r="4" fill="#C8102E"/></svg>
+          <svg class="bigben" viewBox="0 0 64 160" aria-hidden="true"><polygon points="32,0 40,14 24,14" fill="#012169"/><rect x="22" y="14" width="20" height="90" fill="#012169"/><circle cx="32" cy="44" r="10" fill="#fff"/><circle cx="32" cy="44" r="3" fill="#012169"/><rect x="18" y="104" width="28" height="56" fill="#012169"/></svg>
+
+          <div class="content">
+            <h2 class="title-uk">A holiday note for you</h2>
+            <div id="note" style="line-height:1.6">
+              <p>Heyyy Aparna, ✈️✨<br>
+              Finally, it’s the travel day todayyy!! 🧳🌍 </p>
+              <p>After what has truly been such a long and intense run, you’ve finally reached a moment to pause, breathe, and let yourself recharge. 💆‍♀️🌸  This trip is going to be so special — because it’s one of the most well-deserved vacations you’ve created for yourself. I’ve seen you in this run for I don’t even know how long, and honestly, I’m just so proud to see you finally make this trip happen. 🥹💖</p>
+              <p>Despite all the hard times you’ve been going through, you worked it all out — balancing classes, endless chores, and this whole years has been a crazy workaholic streak with literally no space for rest or sleep. 😮‍💨💼 All those hours of hustling day and night shifts just to pay for yourself in whole- let aside this trip- working extra to cover finances to even saving up and working extra to gift the best, and having the strong mindset to do it all by yourself… you really gave your everything. 💪🔥 From getting home past midnight, sleeping in the morning, grinding 8+ hrs nonstop, to so much more that goes unsaid — it’s your willpower, motivation, and unshakable mindset that made this happen. Truly so happy for you!! 🌟🙌  </p>
+              <p>From you staying there through half of the vacations, I was praying for the visa approval to have happened earlier — and now here it is, finally travel day!! 🥳✨  After all the struggles with the visa — the endless documentation, the stress of balancing it between shifts, endless calls from all sides, even facing rejection and losing your savings — still, nothing stopped you. You woke up early before shifts, ran late nights after long workdays, pushed yourself through every obstacle… and all of that hard work brought you to this approved visa & this moment!! 🛂💫  </p>
+              <p>You’ve earned every single bit of this holiday. 🌴☀️  Now it’s time to let go of all the tension, enjoy these days to the fullest, explore to the max, celebrate every moment, and create countless happy memories. 🥂📸💃  </p>
+              <p>Go live it up — you truly deserve this more than anyone I know. ❤️🌎✨</p>
+            </div>
+            <div style="text-align:right;margin-top:12px"><button class="btn" id="closeBtn">Close Card</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 3 -->
+  <section id="scene-end" class="scene hidden" aria-label="Final message">
+    <div class="finaleWrap">
+      <div class="byeRow" aria-hidden="true"><div class="byeFlag">🇬🇧</div><div class="byeFlag">👋</div><div class="byeFlag">✨</div></div>
+      <div>
+        <h2 class="title-uk" style="margin-bottom:8px">Have a safe flight, enjoyy !!</h2>
+        <p class="subtitle">— Ashwin</p>
+        <button class="btn" id="restartBtn">Play Again</button>
+      </div>
+      <svg id="planeTakeoff" class="plane takeoff" viewBox="0 0 512 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 132c25-12 67-21 120-26l74-51c13-9 25-13 37-13h30c12 0 20 7 22 18l4 22 148 15c27 3 47 16 47 32s-20 29-47 32l-148 15-4 22c-2 11-10 18-22 18h-30c-12 0-24-4-37-13l-74-51C67 145 25 136 0 124v8z" fill="#0f172a"/><circle cx="410" cy="128" r="12" fill="#93c5fd"/><rect x="90" y="110" width="40" height="36" rx="6" fill="#38bdf8"/><circle cx="160" cy="192" r="14" fill="#1e293b"/><circle cx="346" cy="192" r="14" fill="#1e293b"/></svg>
+    </div>
+  </section>
+
+  <script>
+    const sceneStart=document.getElementById('scene-start');
+    const sceneCard=document.getElementById('scene-card');
+    const sceneEnd=document.getElementById('scene-end');
+    const openBtn=document.getElementById('openBtn');
+    const closeBtn=document.getElementById('closeBtn');
+    const restartBtn=document.getElementById('restartBtn');
+    const skipIntro=document.getElementById('skipIntro');
+    const card=document.getElementById('card');
+
+    // Intro controls
+    skipIntro.addEventListener('click', openCardScene);
+    skipIntro.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCardScene(); } });
+    let introTimer=setTimeout(openCardScene,6000);
+    function openCardScene(){ clearTimeout(introTimer); sceneStart.classList.add('hidden'); sceneCard.classList.remove('hidden'); startInnerSnow(); }
+
+    // Card actions
+    openBtn.addEventListener('click', ()=>{ card.classList.add('open'); });
+    // Auto-open fallback
+    setTimeout(()=>{ if(!card.classList.contains('open') && !sceneCard.classList.contains('hidden')) card.classList.add('open'); }, 1200);
+
+    closeBtn.addEventListener('click', ()=>{ stopInnerSnow(); sceneCard.classList.add('hidden'); sceneEnd.classList.remove('hidden'); triggerTakeoff(); });
+
+    // Finale actions
+    function triggerTakeoff(){ const p=document.getElementById('planeTakeoff'); p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); }
+    restartBtn.addEventListener('click', ()=>{ sceneEnd.classList.add('hidden'); card.classList.remove('open'); sceneStart.classList.remove('hidden'); const pw=document.getElementById('planeWrap'); pw.classList.remove('play'); void pw.offsetWidth; pw.classList.add('play'); introTimer=setTimeout(openCardScene,6000); });
+
+    // Inside snow animation
+    const cvs=document.getElementById('innerSnow');
+    const ctx=cvs.getContext('2d');
+    let flakes=[]; let snowRAF; let running=false;
+    function sizeSnow(){ const dpr=Math.min(window.devicePixelRatio||1,2); const b=cvs.getBoundingClientRect(); cvs.width=b.width*dpr; cvs.height=b.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function startInnerSnow(){ if(running) return; running=true; sizeSnow(); flakes=Array.from({length:120},()=>({x:Math.random()*cvs.clientWidth,y:Math.random()*cvs.clientHeight,r:Math.random()*2+1,s:Math.random()*0.8+0.3})); const step=()=>{ ctx.clearRect(0,0,cvs.clientWidth,cvs.clientHeight); ctx.fillStyle='rgba(255,255,255,.9)'; for(const f of flakes){ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); f.y+=0.6+f.s; f.x+=Math.sin(f.y*.02)*.3; if(f.y>cvs.clientHeight+4){ f.y=-4; f.x=Math.random()*cvs.clientWidth; } } snowRAF=requestAnimationFrame(step); }; cancelAnimationFrame(snowRAF); step(); window.addEventListener('resize', sizeSnow, {passive:true}); }
+    function stopInnerSnow(){ if(!running) return; running=false; cancelAnimationFrame(snowRAF); ctx.clearRect(0,0,cvs.width,cvs.height); window.removeEventListener('resize', sizeSnow); }
+  </script>
+</body>
+</html>
